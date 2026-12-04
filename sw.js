@@ -1,5 +1,5 @@
 // Offline cache: app shell is cache-first; trip data is network-first with cache fallback.
-const CACHE = 'jt-v3';
+const CACHE = 'jt-v4';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './trip.json'])).then(() => self.skipWaiting()));
 });
