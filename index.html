@@ -13,10 +13,29 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" href="./icon-192.png" />
     <title>Japan Winter Trip</title>
-    <script type="module" crossorigin src="./index-I8QbINCv.js"></script>
+    <script type="module" crossorigin src="./index-BMxHM4pV.js"></script>
     <link rel="stylesheet" crossorigin href="./index-ZgQ8WDwI.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // White-screen watchdog: if the app has not drawn anything after 6 s, offer a one-tap reset (clears the offline cache)
+      (function () {
+        function reset() {
+          var p = [];
+          try { if (navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })); } catch (e) {}
+          try { if (window.caches) p.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })); } catch (e) {}
+          Promise.all(p).catch(function () {}).then(function () { location.replace(location.pathname + '?r=' + Date.now()); });
+        }
+        window.__jtReset = reset;
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.children.length) return;
+          var tried = false; try { tried = sessionStorage.getItem('jt.autoreset') === '1'; } catch (e) {}
+          if (!tried) { try { sessionStorage.setItem('jt.autoreset', '1'); } catch (e) {} reset(); return; }
+          document.body.innerHTML = '<div style="padding:28px;color:#fff;background:#0b0d14;min-height:100vh;font-family:-apple-system,sans-serif"><h2>App did not load</h2><p>Check your internet, then tap:</p><button onclick="__jtReset()" style="font-size:18px;padding:12px 18px;border-radius:10px">Reload fresh copy</button></div>';
+        }, 6000);
+      })();
+    </script>
   </body>
 </html>
